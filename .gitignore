@@ -1,0 +1,20 @@
+# Secrets and local Python environments
+.env
+.env.*
+!.env.example
+/.sf/
+backend/venv/
+backend/.venv/
+frontend/node_modules/
+frontend/.next/
+frontend/next-env.d.ts
+frontend/*.tsbuildinfo
+frontend/test-results/
+frontend/playwright-report/
+**/__pycache__/
+*.py[cod]
+
+# Test and local tooling output
+.pytest_cache/
+.coverage
+htmlcov/
