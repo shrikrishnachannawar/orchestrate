@@ -32,3 +32,34 @@ Apply the SQL files in [`backend/migrations`](backend/migrations) in numeric ord
 ```
 
 Copy [`frontend/.env.example`](frontend/.env.example) to `frontend/.env.local` and fill in the project URL and publishable key. Restart the frontend. Switch to Live, sign in under Credentials, and save your model provider key there. Keep secret keys in the backend configuration or the encrypted vault.
+
+## Testing
+
+The backend suite passed all 27 tests. It covers workflow validation and execution, model routing and fallback, budgets and timeouts, approvals, telemetry, and credential handling. The two Playwright dashboard tests passed in Chrome.
+
+Additional browser and API checks verified these flows:
+
+| Check | Result |
+| --- | --- |
+| Demo benchmark | Added and removed an evaluation case and refreshed the sample model comparison. |
+| Workflow approvals | A run paused for approval. Rejecting cancelled the run. Approving displayed sample output and token counts. A low-risk demo run completed without an approval step. |
+| Routing budget | The workflow was blocked when every candidate exceeded the configured budget. |
+| Signed-out access | The dashboard blocked Live execution and credential saving. The backend returned HTTP 401 for a signed-out vault write. |
+| Live sign-in | A dedicated Supabase test account signed into the dashboard. The protected backend accepted its session. |
+
+The demo model outputs and token counts are simulated. A live Gemini baseline versus shorter-prompt token comparison is still pending.
+
+Run the backend suite from the repository root:
+
+```powershell
+cd backend
+& .\.venv\Scripts\python.exe -m unittest discover -s tests -v
+```
+
+In a separate shell, run the browser suite from the repository root with Chrome installed and the frontend server stopped:
+
+```powershell
+cd frontend
+npm run build
+npm test
+```
